@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enter the NE World — A Scroll Tour of Nashnaal Electronics</title>
+  <meta name="description" content="Take an immersive scroll tour through NE's Hikvision security range — from ColorVu night vision to access control — then jump straight to the products.">
+  <link rel="canonical" href="https://nashnaal.co.ke/world.html">
+  <meta name="theme-color" content="#0F2C3D">
+  <meta property="og:title" content="Enter the NE World — Nashnaal Electronics">
+  <meta property="og:description" content="An immersive scroll tour through NE's Hikvision security range.">
+  <meta property="og:image" content="https://nashnaal.co.ke/assets/img/innov-colorvu.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B8FCB'/%3E%3Ccircle cx='50' cy='42' r='20' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='50' cy='42' r='7' fill='%23fff'/%3E%3Crect x='30' y='72' width='40' height='6' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+    /* NE theming for the scroll-world engine (overrides its injected defaults). */
+    #ne-world.sw-root{
+      --sw-bg:#0F2C3D;
+      --sw-ink:#ffffff;
+      --sw-ink-soft:#9db3c0;
+      --sw-accent:#4FC3EC;
+      --sw-font-display:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+      --sw-font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    }
+    body{margin:0;background:#0F2C3D;}
+    @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;
+      src:url('assets/fonts/inter-latin.woff2') format('woff2');
+      unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+    /* A small skip control so keyboard / reduced-motion users can leave the tour. */
+    .world-skip{position:fixed;left:16px;bottom:16px;z-index:70;background:rgba(255,255,255,0.12);
+      color:#fff;font:600 13px/1 'Inter',sans-serif;padding:10px 16px;border-radius:999px;
+      text-decoration:none;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(6px);}
+    .world-skip:hover{background:rgba(255,255,255,0.22);color:#fff;}
+  </style>
+</head>
+<body>
+  <section id="ne-world" aria-label="NE World scroll tour"></section>
+  <a class="world-skip" href="index.html">← Back to site</a>
+
+  <script src="assets/js/scrub-engine.js"></script>
+  <script>
+    // Stills mode: each section has a `still` and no `clip`, so scenes
+    // cross-dissolve as you scroll. Add `clip`/`clipMobile` video URLs per
+    // section (H.264, -g 8, +faststart) to upgrade to the full camera flight.
+    mountScrollWorld(document.getElementById('ne-world'), {
+      brand: { name: 'NE · Nashnaal Electronics', href: 'index.html' },
+      cta: { label: 'Shop products', href: 'products.html' },
+      nav: true,
+      atmosphere: true,
+      diveScroll: 1.4,
+      hint: 'scroll to explore',
+      sections: [
+        {
+          id: 'intro', label: 'Welcome', still: 'assets/img/hero-camera.png', accent: '#4FC3EC',
+          eyebrow: 'Authorized Hikvision Distributor',
+          title: 'Welcome to the NE World',
+          body: 'Genuine Hikvision security — supplied, installed and supported across Kenya. Scroll to fly through what we do.',
+          tags: ['CCTV', 'Access Control', 'Intercom', 'PA'], linger: 0.4,
+        },
+        {
+          id: 'colorvu', label: 'ColorVu', still: 'assets/img/innov-colorvu.jpg', accent: '#12A6DE',
+          eyebrow: 'Full-Colour Night Vision',
+          title: 'See colour, even in the dark',
+          body: 'Value-Series ColorVu cameras capture true colour footage at night — every detail, even during an after-dark break-in.',
+          tags: ['F1.0 Lens', '24/7 Colour', 'Low Light'], linger: 0.45,
+        },
+        {
+          id: 'hybrid', label: 'Hybrid Light', still: 'assets/img/innov-hybrid.jpg', accent: '#0B8FCB',
+          eyebrow: 'Smart Hybrid Light',
+          title: 'Deter first, record always',
+          body: 'Automatic switching between infrared and white light warns off intruders while keeping the footage crisp and in colour.',
+          tags: ['IR + White Light', 'Motion Trigger', 'Deterrence'], linger: 0.45,
+        },
+        {
+          id: 'panoramic', label: 'Panoramic', still: 'assets/img/innov-panoramic.jpg', accent: '#4FC3EC',
+          eyebrow: 'Dual-Lens Panoramic',
+          title: 'One camera, no blind spots',
+          body: '180° stitched coverage from a single compact unit — wide areas covered without the cost of extra cameras.',
+          tags: ['180° View', 'Dual Lens', 'Seamless Stitch'], linger: 0.45,
+        },
+        {
+          id: 'access', label: 'Access', still: 'assets/img/innov-access.jpg', accent: '#12A6DE',
+          eyebrow: 'Outdoor Access Control',
+          title: 'Control every entrance',
+          body: 'IP65-rated terminals with PoE, mobile credentials and 5,000-card capacity secure gates, doors and entrances.',
+          tags: ['IP65', 'Mobile Credentials', 'PoE'],
+          cta: { primary: { label: 'Browse the catalog', href: 'products.html' },
+                 secondary: { label: 'Talk to NE', href: 'contact.html' } },
+        },
+      ],
+      connectors: [],
+    });
+  </script>
+</body>
+</html>
