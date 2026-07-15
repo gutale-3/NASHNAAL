@@ -40,11 +40,16 @@ python3 -m http.server 8099
 No build step — plain HTML/CSS/JS.
 
 ## Notes
-- **Brand mark:** the visible brand is **NE Electronics** — a clean `assets/img/logo.svg`
-  wordmark (camera-lens badge + "NE / ELECTRONICS"), replacing the old raster logo that
-  read "National". The full legal name "Nashnaal Electronics" is kept only in SEO metadata
-  (`index.html` `meta[name=author]` and the JSON-LD `alternateName`) so search still
-  associates it.
+- **Brand:** **National Electronics** ("Choice of Smart People"), short form **NE**. The
+  header logo (`assets/img/logo.png`) is the official National Electronics artwork.
+- **scroll-world is now real scroll-scrubbed video.** `world.html` scrubs H.264 clips
+  (`assets/video/tour-01…05.mp4`) as you scroll — slow cinematic camera moves generated
+  locally with ffmpeg (Ken Burns zoom/pan over the scene imagery), encoded with a small
+  GOP (`-g 8`) + `+faststart` so seeking is smooth. If a browser can't decode H.264 or
+  the visitor prefers reduced motion, each scene falls back to cross-dissolving its still.
+  A true AI-generated 3D-diorama fly-through (like the scroll-world demo reel) still
+  requires the Higgsfield pipeline; these clips deliver the same scroll-scrubbed motion
+  over the brand's real Hikvision imagery.
 - **Product images:** cards show the real photo at `assets/img/products/NNN.png` when
   present, and fall back to a category-accented gradient tile with a category emoji when
   not. The page probes `001.png` once and enables photos automatically. The authoritative

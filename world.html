@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Enter the NE World — A Scroll Tour of NE Electronics</title>
+  <title>Enter the NE World — A Scroll Tour of National Electronics</title>
   <meta name="description" content="Take an immersive scroll tour through NE's Hikvision security range — from ColorVu night vision to access control — then jump straight to the products.">
   <link rel="canonical" href="https://nashnaal.co.ke/world.html">
   <meta name="theme-color" content="#0F2C3D">
-  <meta property="og:title" content="Enter the NE World — NE Electronics">
+  <meta property="og:title" content="Enter the NE World — National Electronics">
   <meta property="og:description" content="An immersive scroll tour through NE's Hikvision security range.">
   <meta property="og:image" content="https://nashnaal.co.ke/assets/img/innov-colorvu.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B8FCB'/%3E%3Ccircle cx='50' cy='42' r='20' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='50' cy='42' r='7' fill='%23fff'/%3E%3Crect x='30' y='72' width='40' height='6' rx='3' fill='%23fff'/%3E%3C/svg%3E">
@@ -38,11 +38,14 @@
 
   <script src="assets/js/scrub-engine.js"></script>
   <script>
-    // Stills mode: each section has a `still` and no `clip`, so scenes
-    // cross-dissolve as you scroll. Add `clip`/`clipMobile` video URLs per
-    // section (H.264, -g 8, +faststart) to upgrade to the full camera flight.
+    // Video mode: each section has a `clip` (assets/video/tour-0N.mp4) that the
+    // engine scrubs by scroll — a real scroll-scrubbed camera move, generated
+    // locally with ffmpeg (H.264, -g 8, +faststart) from the scene `still`. If a
+    // browser can't decode the clip, or under prefers-reduced-motion, it falls
+    // back to cross-dissolving the still. Regenerate/retune clips in scripts (see
+    // README); swap in Higgsfield-generated fly-through clips for the full effect.
     mountScrollWorld(document.getElementById('ne-world'), {
-      brand: { name: 'NE Electronics', href: 'index.html' },
+      brand: { name: 'National Electronics', href: 'index.html' },
       cta: { label: 'Shop products', href: 'products.html' },
       nav: true,
       atmosphere: true,
@@ -50,35 +53,35 @@
       hint: 'scroll to explore',
       sections: [
         {
-          id: 'intro', label: 'Welcome', still: 'assets/img/hero-camera.png', accent: '#4FC3EC',
+          id: 'intro', label: 'Welcome', still: 'assets/img/spotlight-turbohd.jpg', clip: 'assets/video/tour-01.mp4', accent: '#4FC3EC',
           eyebrow: 'Authorized Hikvision Distributor',
           title: 'Welcome to the NE World',
           body: 'Genuine Hikvision security — supplied, installed and supported across Kenya. Scroll to fly through what we do.',
           tags: ['CCTV', 'Access Control', 'Intercom', 'PA'], linger: 0.4,
         },
         {
-          id: 'colorvu', label: 'ColorVu', still: 'assets/img/innov-colorvu.jpg', accent: '#12A6DE',
+          id: 'colorvu', label: 'ColorVu', still: 'assets/img/innov-colorvu.jpg', clip: 'assets/video/tour-02.mp4', accent: '#12A6DE',
           eyebrow: 'Full-Colour Night Vision',
           title: 'See colour, even in the dark',
           body: 'Value-Series ColorVu cameras capture true colour footage at night — every detail, even during an after-dark break-in.',
           tags: ['F1.0 Lens', '24/7 Colour', 'Low Light'], linger: 0.45,
         },
         {
-          id: 'hybrid', label: 'Hybrid Light', still: 'assets/img/innov-hybrid.jpg', accent: '#0B8FCB',
+          id: 'hybrid', label: 'Hybrid Light', still: 'assets/img/innov-hybrid.jpg', clip: 'assets/video/tour-03.mp4', accent: '#0B8FCB',
           eyebrow: 'Smart Hybrid Light',
           title: 'Deter first, record always',
           body: 'Automatic switching between infrared and white light warns off intruders while keeping the footage crisp and in colour.',
           tags: ['IR + White Light', 'Motion Trigger', 'Deterrence'], linger: 0.45,
         },
         {
-          id: 'panoramic', label: 'Panoramic', still: 'assets/img/innov-panoramic.jpg', accent: '#4FC3EC',
+          id: 'panoramic', label: 'Panoramic', still: 'assets/img/innov-panoramic.jpg', clip: 'assets/video/tour-04.mp4', accent: '#4FC3EC',
           eyebrow: 'Dual-Lens Panoramic',
           title: 'One camera, no blind spots',
           body: '180° stitched coverage from a single compact unit — wide areas covered without the cost of extra cameras.',
           tags: ['180° View', 'Dual Lens', 'Seamless Stitch'], linger: 0.45,
         },
         {
-          id: 'access', label: 'Access', still: 'assets/img/innov-access.jpg', accent: '#12A6DE',
+          id: 'access', label: 'Access', still: 'assets/img/innov-access.jpg', clip: 'assets/video/tour-05.mp4', accent: '#12A6DE',
           eyebrow: 'Outdoor Access Control',
           title: 'Control every entrance',
           body: 'IP65-rated terminals with PoE, mobile credentials and 5,000-card capacity secure gates, doors and entrances.',
