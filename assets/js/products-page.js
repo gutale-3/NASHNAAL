@@ -18,6 +18,9 @@ const filterWrap = document.getElementById('cat-filters');
 
 let activeCat = 'all';
 let query = '';
+// Flipped to true only if the product photos are actually present (probed once
+// below), so we don't fire 128 404s when the folder is empty.
+let photosAvailable = false;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmtKES = (n) => 'KES ' + Number(n).toLocaleString('en-KE');
@@ -45,9 +48,17 @@ function cardHTML(p) {
   const meta = CATEGORY_META[p.category] || { icon: '🔹', cls: 'thumb-cctv-ip' };
   const waText = encodeURIComponent(`Hi NE, I'm interested in the ${p.name} (${p.model}). Is it in stock?`);
   const wa = `https://wa.me/254798131085?text=${waText}`;
+  // Real product photo lives at assets/img/products/NNN.png (drop the design
+  // project's deploy/images/*.png in there). If the file is absent the <img>
+  // hides itself on error and the category emoji tile shows instead.
+  const imgFile = (p.image || '').split('/').pop();
+  const photo = (photosAvailable && imgFile)
+    ? `<img src="assets/img/products/${imgFile}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`
+    : '';
   return (
     `<article class="product-card">` +
       `<div class="product-thumb ${meta.cls}"><span aria-hidden="true">${meta.icon}</span>` +
+        photo +
         `<span class="cat-tag">${esc(p.category)}</span></div>` +
       `<div class="product-body">` +
         `<div class="pname">${esc(p.name)}</div>` +
@@ -92,3 +103,13 @@ render();
 if (searchEl) {
   searchEl.addEventListener('input', () => { query = searchEl.value; render(); });
 }
+
+// Probe a single product photo; if present, enable photos and re-render. This
+// makes the real images (dropped into assets/img/products/) appear automatically
+// with no code change, while an empty folder stays at one 404 instead of 128.
+(function detectPhotos() {
+  const probe = new Image();
+  probe.onload = () => { photosAvailable = true; render(); };
+  probe.onerror = () => {};
+  probe.src = 'assets/img/products/001.png';
+})();

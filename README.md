@@ -40,15 +40,21 @@ python3 -m http.server 8099
 No build step — plain HTML/CSS/JS.
 
 ## Notes
+- **Brand mark:** the visible brand is **NE Electronics** — a clean `assets/img/logo.svg`
+  wordmark (camera-lens badge + "NE / ELECTRONICS"), replacing the old raster logo that
+  read "National". The full legal name "Nashnaal Electronics" is kept only in SEO metadata
+  (`index.html` `meta[name=author]` and the JSON-LD `alternateName`) so search still
+  associates it.
+- **Product images:** cards show the real photo at `assets/img/products/NNN.png` when
+  present, and fall back to a category-accented gradient tile with a category emoji when
+  not. The page probes `001.png` once and enables photos automatically. The authoritative
+  photos live in the Claude Design project's `deploy/images/` — see
+  `assets/img/products/README.md` for how to drop them in (they can't be bulk-copied
+  through the Design MCP, which reads one file at a time into context).
 - **scroll-world runs in stills mode.** Its flagship scroll-scrubbed *video* flight
   requires the Higgsfield CLI + ffmpeg + credits to generate assets; those weren't
   available at build time. `world.html` uses the real engine with cross-dissolving
   scene stills and is video-upgradeable later by adding `clip`/`clipMobile` URLs per
   section (see comments in `world.html` / upstream `pipeline.md`).
-- **Product images:** the source bundle contained no per-product photos, so product
-  cards use category-accented gradient tiles with a category emoji.
-- **Brand mark:** the supplied logo image reads "National Electronics" while the site
-  copy uses "Nashnaal Electronics (NE)". Both are left as provided — replace
-  `assets/img/logo.png` if a corrected logo is available.
 - The two spotlight JPEGs are ~1 MB each; consider recompressing when image tooling
   is available.
